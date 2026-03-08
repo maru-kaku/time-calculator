@@ -1,0 +1,167 @@
+:root {
+    --bg-color: #050505;
+    --accent-color: #00f2ff;
+    --accent-glow: rgba(0, 242, 255, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --key-bg: rgba(255, 255, 255, 0.08);
+    --op-key-bg: rgba(0, 242, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+header {
+    padding: 10px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.display-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 20px;
+}
+
+.calculation-log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-bottom: 20px;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.main-display {
+    text-align: right;
+}
+
+.current-time {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-shadow: 0 0 25px var(--accent-glow);
+}
+
+.controls-section {
+    padding-bottom: 30px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.key {
+    background: var(--key-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Outfit', sans-serif;
+}
+
+.key:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.op-key {
+    background: var(--op-key-bg);
+    color: var(--accent-color);
+}
+
+.action-key {
+    color: #ff4757;
+}
+
+.enter-key {
+    background: linear-gradient(135deg, var(--accent-color), #00a8ff);
+    color: #000;
+    font-weight: 700;
+    grid-row: span 2;
+    height: auto;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+}
+
+.key.wide {
+    grid-column: span 2;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.calculation-log div {
+    animation: slideIn 0.3s ease-out;
+}

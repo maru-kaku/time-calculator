@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24h Time Calc V2.1 | 究極の時間計算機</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>TIME CALC V2.1</h1>
+        </header>
+
+        <main>
+            <div class="display-section">
+                <div class="calculation-log" id="calculationLog"></div>
+                <div class="main-display" id="mainDisplay">
+                    <span class="current-time" id="currentTime">00:00</span>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="keypad">
+                    <button class="key action-key" data-value="clear">C</button>
+                    <button class="key action-key" data-value="backspace">⌫</button>
+                    <button class="key op-key" data-value="divide">÷</button>
+                    <button class="key op-key" data-value="multiply">×</button>
+
+                    <button class="key num-key" data-value="7">7</button>
+                    <button class="key num-key" data-value="8">8</button>
+                    <button class="key num-key" data-value="9">9</button>
+                    <button class="key op-key" data-value="subtract">−</button>
+
+                    <button class="key num-key" data-value="4">4</button>
+                    <button class="key num-key" data-value="5">5</button>
+                    <button class="key num-key" data-value="6">6</button>
+                    <button class="key op-key" data-value="add">+</button>
+
+                    <button class="key num-key" data-value="1">1</button>
+                    <button class="key num-key" data-value="2">2</button>
+                    <button class="key num-key" data-value="3">3</button>
+                    <button class="key enter-key" data-value="equals">ENTER</button>
+
+                    <button class="key num-key wide" data-value="0">0</button>
+                    <button class="key num-key" style="visibility: hidden;"></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
